@@ -1,5 +1,6 @@
 'use strict';
 (()=>{
+ if(location.protocol==='file:'){location.replace('https://markowicz2.github.io/guarapas-contabilidade/');return;}
  const $=id=>document.getElementById(id),endpoint=window.PORTAL_CONFIG?.endpoint;
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const money=cents=>(Number(cents||0)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
