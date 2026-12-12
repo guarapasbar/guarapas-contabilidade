@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#142b2a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://*.supabase.co; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Guarapas · Portal da contabilidade</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="portal.css?v=1">
+  <script src="config.js?v=1" defer></script><script src="portal.js?v=1" defer></script>
+</head>
+<body>
+<div id="loginView" class="login-layout">
+  <aside class="welcome"><a class="brand" href="./"><span class="brand-mark">G<span>·</span></span><span>GUARAPAS<small>PORTAL DA CONTABILIDADE</small></span></a>
+    <div class="welcome-copy"><span class="eyebrow light">DOCUMENTOS FISCAIS, EM UM SÓ LUGAR</span><h1>Mais clareza.<br>Menos papelada.</h1><p>Consulte as notas emitidas, organize o fechamento e leve os documentos de que sua contabilidade precisa.</p>
+      <div class="welcome-features"><span>01 <b>Notas fiscais organizadas por período</b></span><span>02 <b>XMLs originais e eventos fiscais</b></span><span>03 <b>Relatórios prontos para conferir</b></span></div>
+    </div><p class="welcome-footer">GUARAPAS BAR E ESPETERIA <span>Acesso exclusivo</span></p>
+  </aside>
+  <main class="login-main"><div class="login-card"><span class="eyebrow">BEM-VINDO AO SEU ESPAÇO</span><h2>Acesse o portal</h2><p>Entre com o usuário e a senha fornecidos pela administração do Guarapas.</p>
+    <form id="loginForm"><label for="login">Usuário</label><input id="login" name="login" autocomplete="username" required minlength="3" maxlength="32" placeholder="seu.usuario" autocapitalize="none" spellcheck="false">
+      <label for="password">Senha</label><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Digite sua senha"><button type="button" id="showPassword" aria-label="Mostrar senha">Mostrar</button></div>
+      <p id="loginError" class="error" role="alert"></p><button type="submit" class="primary wide" id="loginButton">Entrar no portal <span aria-hidden="true">→</span></button>
+    </form><div class="login-help"><span class="lock-icon" aria-hidden="true">▣</span><p><b>Precisa de acesso ou de uma nova senha?</b><br>Solicite à administração do Guarapas.</p></div>
+  </div><footer>Seus documentos acessíveis. Seu acesso protegido.</footer></main>
+</div>
+<div id="portalView" class="portal-layout" hidden>
+  <aside class="sidebar"><a class="brand" href="./"><span class="brand-mark">G<span>·</span></span><span>GUARAPAS<small>CONTABILIDADE</small></span></a>
+    <p class="nav-label">ESPAÇO FINANCEIRO</p><nav aria-label="Navegação principal"><button data-tab="overview" class="nav-button active"><span aria-hidden="true">▦</span> Visão geral</button><button data-tab="documents" class="nav-button"><span aria-hidden="true">▤</span> Notas fiscais</button><button data-tab="reports" class="nav-button"><span aria-hidden="true">↗</span> Relatórios</button></nav>
+    <div class="sidebar-bottom"><div class="access-note"><span class="status-dot"></span> Acesso de consulta<small>Notas e relatórios fiscais</small></div><p>Guarapas Bar e Espeteria</p></div>
+  </aside>
+  <div class="workspace"><header class="topbar"><span class="breadcrumb">Contabilidade <span>/</span> <b id="breadcrumb">Visão geral</b></span><div class="account"><span class="avatar" id="avatar">C</span><span id="userName"></span><button id="logout" class="quiet">Sair ↗</button></div></header>
+    <main class="content"><div class="page-heading"><div><span class="eyebrow">SEU FECHAMENTO COMEÇA AQUI</span><h1 id="pageTitle">Visão geral</h1><p id="pageDescription">Acompanhe as notas emitidas e organize os documentos do período.</p></div><button id="refresh" class="secondary">↻ Atualizar</button></div>
+      <div id="homologation" class="notice warning" hidden>AMBIENTE DE HOMOLOGAÇÃO · Documentos de teste, sem valor fiscal.</div>
+      <section class="filter-card" aria-label="Filtros das notas"><form id="filterForm"><label>De<input type="date" id="from" required></label><label>Até<input type="date" id="to" required></label><label class="search-label">Buscar nota ou cliente<input id="query" type="search" maxlength="120" placeholder="Nome, número, comanda ou chave"></label><label>Situação<select id="state"><option value="">Todas as situações</option><option value="authorized">Autorizadas</option><option value="cancelled">Canceladas</option><option value="cancel_pending">Cancelamento pendente</option><option value="contingency">Contingência</option><option value="review">Em análise</option></select></label><label>Ambiente<select id="environment"><option value="1">Produção</option><option value="2">Homologação</option></select></label><button type="submit" class="primary">Consultar</button></form><div class="filter-footer"><div class="quick-periods"><button type="button" data-period="month">Este mês</button><button type="button" data-period="previous">Mês anterior</button><button type="button" data-period="today">Hoje</button></div><span id="syncStatus" aria-live="polite">Conectando ao sistema…</span></div></section>
+      <p id="portalError" class="error notice" role="alert" hidden></p>
+      <section id="metrics" class="metrics" aria-label="Resumo do período"></section>
+      <section id="overviewSection" class="overview-grid"><div class="panel chart-panel"><div class="section-title"><div><span class="eyebrow">MOVIMENTO DO PERÍODO</span><h2>Valor autorizado por dia</h2></div><span class="legend"><i></i> Notas autorizadas</span></div><div id="chart" class="chart"></div></div><div class="panel closing-panel"><span class="eyebrow">FECHAMENTO MAIS SIMPLES</span><h2>Documentos prontos<br>para sua contabilidade.</h2><p>Baixe as notas do filtro em um único pacote, com os XMLs e os eventos fiscais correspondentes.</p><button class="primary" data-export="zip">↓ Baixar pacote de XMLs</button><button class="text-link" data-export="csv">Exportar relatório em CSV →</button><small>Inclui cancelamentos e inutilizações do período.</small></div></section>
+      <section id="reportsSection" class="report-grid" hidden><article class="panel"><div class="report-icon">XML</div><h2>Arquivo fiscal completo</h2><p>XMLs originais das notas e eventos fiscais, organizados em um arquivo ZIP. Inclui um relatório para conferência.</p><button class="primary" data-export="zip">↓ Baixar XMLs em ZIP</button></article><article class="panel"><div class="report-icon">CSV</div><h2>Relatório de notas</h2><p>Número, série, situação, cliente, valor, chave de acesso e protocolo. Abra no Excel ou no sistema da contabilidade.</p><button class="secondary" data-export="csv">↓ Exportar relatório CSV</button></article><article class="panel"><div class="report-icon">↗</div><h2>Resumo para conferência</h2><p>Imprima ou salve em PDF o resumo do período e a relação das notas consultadas.</p><button class="secondary" id="printReport">Imprimir resumo</button></article></section>
+      <section id="documentsSection" class="panel documents-panel"><div class="section-title"><div><span class="eyebrow">DOCUMENTOS DO PERÍODO</span><h2>Notas fiscais <span id="documentCount" class="count">0</span></h2></div><div class="table-actions"><button class="secondary" data-export="csv">↓ CSV</button><button class="primary" data-export="zip">↓ Baixar XMLs</button></div></div>
+        <div class="table-wrap"><table><thead><tr><th>NOTA / SÉRIE</th><th>EMISSÃO</th><th>CLIENTE / COMANDA</th><th>SITUAÇÃO</th><th class="number">VALOR</th><th class="number">DOCUMENTO</th></tr></thead><tbody id="documentsBody"></tbody></table></div>
+        <div class="pagination"><span id="pageInfo"></span><div><button class="secondary" id="previousPage" aria-label="Página anterior">←</button><button class="secondary" id="nextPage" aria-label="Próxima página">→</button></div></div>
+      </section><footer class="content-footer"><span>Guarapas · Portal da contabilidade</span><span>Horários de Brasília · Valores em reais</span></footer>
+    </main>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+</body></html>
